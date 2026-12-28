@@ -36,6 +36,7 @@ jobs:
             echo "Gradle project not found"
             exit 1
           fi
+        sed -i 's/VERSION_1_8/VERSION_17/g' "$PROJECT_DIR/app/build.gradle.kts"
           gradle -p "$PROJECT_DIR" assembleDebug
 
       - name: Upload APK
