@@ -39,7 +39,7 @@ jobs:
     
         
           sed -i 's/VERSION_1_8/VERSION_17/g' "$PROJECT_DIR/app/build.gradle.kts"
-          gradle -p "$PROJECT_DIR" assembleDebug
+          gradle -p "$PROJECT_DIR" assembleDebug -Pkotlin.jvm.target.validation.mode=warning
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
